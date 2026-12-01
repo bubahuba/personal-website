@@ -49,6 +49,176 @@ export const workProminentCount = 6;
 
 export const projects: Project[] = [
 	{
+		slug: 'shadowy-quarter',
+		title: 'The Shadowy Quarter',
+		eyebrow: 'Roblox · Lua',
+		summary:
+			'A small game about the Jewish quarter in Třebíč, where I live. Weather, vehicles, a balloon, and church bells that follow the real clock.',
+		role: 'First project in Lua. Built for neighbours and their children, and published on Roblox.',
+		when: '2026',
+		context: 'Place by @shadow_huba. A neighbourhood piece, not a live-ops game.',
+		featured: false,
+		tracks: ['design'],
+		stack: ['Lua', 'Roblox', 'Open Street Map'],
+		did: [
+			'Modelled a walk through the quarter, with keys that change the weather — including rain that can flood.',
+			'Added cars, a bike, a hot-air balloon, and a dragon.',
+			'Synced the tower bells to the real time in Třebíč.',
+			'Used period photographs and short life stories of people who were deported.'
+		],
+		href: 'https://www.roblox.com/games/104300926619211/The-Shadowy-Quarter',
+		hrefLabel: 'Open on Roblox',
+		image: {
+			src: '/portfolio/roblox-square.jpg',
+			alt: 'The square in Třebíč: clock tower, race tracks, and a ferris wheel.',
+			focus: 'center'
+		},
+		gallery: [
+			{
+				src: '/portfolio/roblox-piano.jpg',
+				alt: 'A pianist in the lane, with a line of dancers behind them in sepia toned world.'
+			},
+			{
+				src: '/portfolio/roblox-cat.jpg',
+				alt: 'A black cat with a star on its chest, standing in an alley of the quarter.'
+			},
+			{
+				src: '/portfolio/roblox-photo.jpg',
+				alt: 'A period photograph of the town, placed in the game world.'
+			},
+			{
+				src: '/portfolio/roblox-dragon.jpg',
+				alt: 'A dragon flying through the ferris wheel above the square.'
+			}
+		]
+	},
+	{
+		slug: 'partnercheck',
+		title: 'PartnerCheck',
+		eyebrow: 'Personal',
+		summary:
+			'A phone number becomes two colors. The web app lets you add a person, put two of them side by side, and see whether the colors agree. You can try an AI conclusion on given colors.',
+		role: 'Concept, writing, and both interfaces: the site and the web app, with AI in the loop.',
+		when: 'Personal project',
+		context: 'partnercheck.huba.sk. Contacts stay on the device.',
+		featured: false,
+		tracks: ['design'],
+		stack: ['Web app', 'Next.js', 'Flutter', 'AI', 'Tailwind'],
+		did: [
+			'Web app: add a name and a number, then set two people side by side. The outer field is their color, the band along the bottom is the reversed digits.',
+			'The same colors run further: a Tetris board, a plasma field, and a lava lamp.',
+			'Marketing site in many languages, with a dark mode. Nothing is uploaded. The numbers stay in the browser.',
+			'AI in the loop: the web app uses OpenAI to suggest a conclusion on given colors, and the marketing site uses Cursor to write the text.'
+		],
+		href: 'https://partnercheck.huba.sk/',
+		hrefLabel: 'Open the web app',
+		extraLinks: [{ href: 'https://partnercheck.huba.sk/ai/', label: 'Try with AI' }],
+		image: {
+			// Default EN asset; UI resolves per `?lang=` via `resolveProjectImageSrc` (see `languages.ts`).
+			src: 'https://partnercheck.huba.sk/haiku/haiku-en.svg',
+			alt: 'Haiku interpretation of colors by Ai model',
+			focus: 'center'
+		},
+		gallery: [
+			{
+				src: '/portfolio/partnercheck-compare.jpg',
+				alt: 'Alice and Mike side by side in the web app, each card their own outer and inner color.',
+			},
+			{
+				src: '/portfolio/partnercheck-about.jpg',
+				alt: 'About screen: six digits become a color, and the same colors can play Tetris, plasma, or lava.'
+			},
+			{
+				src: '/portfolio/partnercheck-tetris.jpg',
+				alt: 'Tetris played in the greens and purple of a contact’s colors.'
+			},
+			{
+				src: '/portfolio/partnercheck-plasma.jpg',
+				alt: 'A plasma field drawn from the same purple and green.'
+			},
+			{
+				src: '/portfolio/partnercheck-form.jpg',
+				alt: 'Adding a contact by name and phone number.'
+			},
+			{
+				src: '/portfolio/partnercheck-app-phone.jpg',
+				alt: 'The web app at phone width, with add-contact and the pro tools.'
+			},
+			{
+				src: '/portfolio/partnercheck.jpg',
+				alt: 'Marketing page: “Coincidence does not exist,”'
+			}
+		]
+	},
+	{
+		slug: 'globe',
+		title: 'Globe Maker',
+		eyebrow: 'Personal',
+		summary:
+			'Pick a place on the map and export it as a square print, or as meridian stripes you glue onto a globe. The pictures are the output: a lit sphere, a wall map, a globe assembled on a table.',
+		role: 'Own product. Interface, API, and the processor that warps the map into stripes.',
+		when: 'Personal project',
+		context: 'globe.rgb.sk',
+		featured: false,
+		tracks: ['design', 'fullstack'],
+		stack: [
+			'Hugin / nona',
+			'SvelteKit',
+			'Python',
+			'Docker',
+			'ImageMagick',
+			'Pillow',
+			'Tailwind',
+			'Leaflet',
+			'MapLibre',
+			'Three.js',
+			'Cloudflare Workers',
+			'Hono',
+			'R2',
+			'FastAPI',
+			'PayPal'
+		],
+		did: [
+			'Search or click a region, then choose map or globe mode, ground size, pixels, and JPEG or SVG.',
+			'SvelteKit front end, with Leaflet and MapLibre for the map and Three.js for the sphere. Latest planet keeps every finished globe you can spin.',
+			'API on a Cloudflare Worker (Hono). Jobs and the finished zip live in R2. Globe stripes are paid through PayPal; a flat map stays free.',
+			'A separate processor, FastAPI on Docker, renders vector tiles, warps them with the Panotools stripe cutter, and finishes the sheets with Pillow and ImageMagick.'
+		],
+		href: 'https://globe.rgb.sk',
+		hrefLabel: 'Open Globe Maker',
+		image: {
+			src: '/portfolio/globe-planet.jpg',
+			alt: 'Latest planet: a spun globe of Zamość against a star field, with a shelf of earlier planets beside it.',
+			focus: 'center'
+		},
+		gallery: [
+			{
+				src: '/portfolio/globe-lamp.webp',
+				alt: 'A glowing globe lamp printed with a city map, sitting on a side table at night.'
+			},
+			{
+				src: '/portfolio/globe.jpg',
+				alt: 'Globe Maker in light mode: world map, size sliders, and JPEG or SVG export.'
+			},
+			{
+				src: '/portfolio/globe-dark.jpg',
+				alt: 'The same app in dark mode.'
+			},
+			{
+				src: '/portfolio/globe-assembly.webp',
+				alt: 'Printed map stripes, scissors, and a globe being assembled on a wooden table.'
+			},
+			{
+				src: '/portfolio/globe-print.webp',
+				alt: 'A framed map print hanging on a living-room wall.'
+			},
+			{
+				src: '/portfolio/globe-berlin.webp',
+				alt: 'A pale globe lamp of Berlin, with Prenzlauer Berg readable on the surface.'
+			}
+		]
+	},
+	{
 		slug: 'izomapa-trebic',
 		title: 'Izomapa Třebíč',
 		eyebrow: 'Žijeme v Židech · 2026',
@@ -112,6 +282,77 @@ export const projects: Project[] = [
 			{
 				src: '/portfolio/izomapa-trebic-bus-night.png',
 				alt: 'Night scene in a housing estate: streetlights, lit windows, and the view following bus 4 through the map.'
+			}
+		]
+	},
+	{
+		slug: 'cermak',
+		title: 'Čermák Trading',
+		eyebrow: 'Wholesale · 2025–now',
+		summary:
+			'A Czech bulk wholesaler of screws and stainless fasteners. The old site was PHP, tables, and legacy URLs — I am replacing it with a new public front end, a REST API, and an admin area called Sistim, without throwing away twenty years of catalog data.',
+		role: 'UI/UX, SvelteKit frontend, PHP API, and the Sistim admin. Primary author, with Cursor in the loop.',
+		when: '2025–2026',
+		context: 'Cermak Trading s.r.o., Račerovice. Czech public; machine translation to many languages on the client.',
+		featured: true,
+		tracks: ['fullstack', 'design', 'ai'],
+		stack: [
+			'SvelteKit',
+			'Three.js',
+			'PHP REST API',
+			'MariaDB',
+			'Static prerender',
+			'Tailwind',
+			'shadcn',
+			'On-device page translation',
+			'Cursor'
+		],
+		did: [
+			'Rebuilt the marketing home and CMS pages in SvelteKit, with light and dark mode and a language picker that translates the Czech UI in the browser.',
+			'Added a Three.js hero: draggable nuts and bolts in a ring, lit like product photography, tied to the wholesaler’s story.',
+			'Shipped a new catalog search over ~21k SKUs — norm, material, surface, shape, diameter, length — with product detail, drawings, and static HTML for SEO where it still matters.',
+			'Introduced Sistim: menu tree, static pages, downloads, catalog folders, and site settings, all on the same API the public site uses.',
+			'Kept legacy PHP routes and Apache rewrites working beside the new build so migration can be gradual, not a big-bang cutover.'
+		],
+		note: 'Mixed environment with php API backend and SvelteKit static generated frontend. Changes in cms are mirrored to generated html files by php without nodeJS running',
+		href: 'https://www.cermaktrading.cz/',
+		hrefLabel: 'Visit cermaktrading.cz',
+		image: {
+			src: '/portfolio/cermak.jpg',
+			alt: 'Home page in light mode: Czech headline, catalog call-to-action, and a Three.js ring of metal nuts around the logo.'
+		},
+		gallery: [
+			{
+				src: '/portfolio/cermak-dark.jpg',
+				alt: 'The same home hero in dark mode, with the floating fastener scene.'
+			},
+			{
+				src: '/portfolio/cermak-katalog.jpg',
+				alt: 'Catalog search in Czech, light mode: six filters and the first page of results from a twenty-thousand-item database.'
+			},
+			{
+				src: '/portfolio/cermak-katalog-dark.jpg',
+				alt: 'Catalog in dark mode, with filter dropdowns and product thumbnails.'
+			},
+			{
+				src: '/portfolio/cermak-produkt.jpg',
+				alt: 'Product detail in Czech: technical drawing, DIN title, and a table of code, material, dimensions, and pack size.'
+			},
+			{
+				src: '/portfolio/cermak-sistim-prehled.jpg',
+				alt: 'Sistim admin overview in light mode: shortcuts to menu, pages, files, catalog, and settings.'
+			},
+			{
+				src: '/portfolio/cermak-sistim-prehled-dark.jpg',
+				alt: 'Sistim overview in dark mode.'
+			},
+			{
+				src: '/portfolio/cermak-sistim-katalog-dark.jpg',
+				alt: 'Sistim catalog admin: hundreds of category folders and import tools for the legacy Czech catalog.'
+			},
+			{
+				src: '/portfolio/cermak-sistim-stranky.jpg',
+				alt: 'Sistim static pages: publish state, menu placement, and links into the HTML editor.'
 			}
 		]
 	},
@@ -188,77 +429,6 @@ export const projects: Project[] = [
 			{
 				src: '/portfolio/fleet-swm-vehicle.jpg',
 				alt: 'An SWM vehicle record in English: photo, status, center, and fuel type.'
-			}
-		]
-	},
-	{
-		slug: 'cermak',
-		title: 'Čermák Trading',
-		eyebrow: 'Wholesale · 2025–now',
-		summary:
-			'A Czech bulk wholesaler of screws and stainless fasteners. The old site was PHP, tables, and legacy URLs — I am replacing it with a new public front end, a REST API, and an admin area called Sistim, without throwing away twenty years of catalog data.',
-		role: 'UI/UX, SvelteKit frontend, PHP API, and the Sistim admin. Primary author, with Cursor in the loop.',
-		when: '2025–2026',
-		context: 'Cermak Trading s.r.o., Račerovice. Czech public; machine translation to many languages on the client.',
-		featured: true,
-		tracks: ['fullstack', 'design', 'ai'],
-		stack: [
-			'SvelteKit',
-			'Three.js',
-			'PHP REST API',
-			'MariaDB',
-			'Static prerender',
-			'Tailwind',
-			'shadcn',
-			'On-device page translation',
-			'Cursor'
-		],
-		did: [
-			'Rebuilt the marketing home and CMS pages in SvelteKit, with light and dark mode and a language picker that translates the Czech UI in the browser.',
-			'Added a Three.js hero: draggable nuts and bolts in a ring, lit like product photography, tied to the wholesaler’s story.',
-			'Shipped a new catalog search over ~21k SKUs — norm, material, surface, shape, diameter, length — with product detail, drawings, and static HTML for SEO where it still matters.',
-			'Introduced Sistim: menu tree, static pages, downloads, catalog folders, and site settings, all on the same API the public site uses.',
-			'Kept legacy PHP routes and Apache rewrites working beside the new build so migration can be gradual, not a big-bang cutover.'
-		],
-		note: 'Mixed environment with php API backend and SvelteKit static generated frontend. Changes in cms are mirrored to generated html files by php without nodeJS running',
-		href: 'https://www.cermaktrading.cz/',
-		hrefLabel: 'Visit cermaktrading.cz',
-		image: {
-			src: '/portfolio/cermak.jpg',
-			alt: 'Home page in light mode: Czech headline, catalog call-to-action, and a Three.js ring of metal nuts around the logo.'
-		},
-		gallery: [
-			{
-				src: '/portfolio/cermak-dark.jpg',
-				alt: 'The same home hero in dark mode, with the floating fastener scene.'
-			},
-			{
-				src: '/portfolio/cermak-katalog.jpg',
-				alt: 'Catalog search in Czech, light mode: six filters and the first page of results from a twenty-thousand-item database.'
-			},
-			{
-				src: '/portfolio/cermak-katalog-dark.jpg',
-				alt: 'Catalog in dark mode, with filter dropdowns and product thumbnails.'
-			},
-			{
-				src: '/portfolio/cermak-produkt.jpg',
-				alt: 'Product detail in Czech: technical drawing, DIN title, and a table of code, material, dimensions, and pack size.'
-			},
-			{
-				src: '/portfolio/cermak-sistim-prehled.jpg',
-				alt: 'Sistim admin overview in light mode: shortcuts to menu, pages, files, catalog, and settings.'
-			},
-			{
-				src: '/portfolio/cermak-sistim-prehled-dark.jpg',
-				alt: 'Sistim overview in dark mode.'
-			},
-			{
-				src: '/portfolio/cermak-sistim-katalog-dark.jpg',
-				alt: 'Sistim catalog admin: hundreds of category folders and import tools for the legacy Czech catalog.'
-			},
-			{
-				src: '/portfolio/cermak-sistim-stranky.jpg',
-				alt: 'Sistim static pages: publish state, menu placement, and links into the HTML editor.'
 			}
 		]
 	},
@@ -537,169 +707,6 @@ export const projects: Project[] = [
 				alt: 'iPad. A prepaid toll account on the tablet, with correspondence and contact folded underneath the balance.'
 			}
 		]
-	},
-	{
-		slug: 'globe',
-		title: 'Globe Maker',
-		eyebrow: 'Personal',
-		summary:
-			'Pick a place on the map and export it as a square print, or as meridian stripes you glue onto a globe. The pictures are the output: a lit sphere, a wall map, a globe assembled on a table.',
-		role: 'Own product. Interface, API, and the processor that warps the map into stripes.',
-		when: 'Personal project',
-		context: 'globe.rgb.sk',
-		featured: false,
-		tracks: ['design', 'fullstack'],
-		stack: [
-			'Hugin / nona',
-			'SvelteKit',
-			'Python',
-			'Docker',
-			'ImageMagick',
-			'Pillow',
-			'Tailwind',
-			'Leaflet',
-			'MapLibre',
-			'Three.js',
-			'Cloudflare Workers',
-			'Hono',
-			'R2',
-			'FastAPI',
-			'PayPal'
-		],
-		did: [
-			'Search or click a region, then choose map or globe mode, ground size, pixels, and JPEG or SVG.',
-			'SvelteKit front end, with Leaflet and MapLibre for the map and Three.js for the sphere. Latest planet keeps every finished globe you can spin.',
-			'API on a Cloudflare Worker (Hono). Jobs and the finished zip live in R2. Globe stripes are paid through PayPal; a flat map stays free.',
-			'A separate processor, FastAPI on Docker, renders vector tiles, warps them with the Panotools stripe cutter, and finishes the sheets with Pillow and ImageMagick.'
-		],
-		href: 'https://globe.rgb.sk',
-		hrefLabel: 'Open Globe Maker',
-		image: {
-			src: '/portfolio/globe-planet.jpg',
-			alt: 'Latest planet: a spun globe of Zamość against a star field, with a shelf of earlier planets beside it.',
-			focus: 'center'
-		},
-		gallery: [
-			{
-				src: '/portfolio/globe-lamp.webp',
-				alt: 'A glowing globe lamp printed with a city map, sitting on a side table at night.'
-			},
-			{
-				src: '/portfolio/globe.jpg',
-				alt: 'Globe Maker in light mode: world map, size sliders, and JPEG or SVG export.'
-			},
-			{
-				src: '/portfolio/globe-dark.jpg',
-				alt: 'The same app in dark mode.'
-			},
-			{
-				src: '/portfolio/globe-assembly.webp',
-				alt: 'Printed map stripes, scissors, and a globe being assembled on a wooden table.'
-			},
-			{
-				src: '/portfolio/globe-print.webp',
-				alt: 'A framed map print hanging on a living-room wall.'
-			},
-			{
-				src: '/portfolio/globe-berlin.webp',
-				alt: 'A pale globe lamp of Berlin, with Prenzlauer Berg readable on the surface.'
-			}
-		]
-	},
-	{
-		slug: 'partnercheck',
-		title: 'PartnerCheck',
-		eyebrow: 'Personal',
-		summary:
-			'A phone number becomes two colors. The web app lets you add a person, put two of them side by side, and see whether the colors agree. The marketing site explains the idea.',
-		role: 'Concept, writing, and both interfaces: the site and the web app.',
-		when: 'Personal project',
-		context: 'partnercheck.huba.sk. Contacts stay on the device.',
-		featured: false,
-		tracks: ['design'],
-		stack: ['Web app', 'Next.js', 'Tailwind', 'Flutter'],
-		did: [
-			'Web app: add a name and a number, then set two people side by side. The outer field is their color, the band along the bottom is the reversed digits.',
-			'The same colors run further: a Tetris board, a plasma field, and a lava lamp.',
-			'Marketing site in many languages, with a dark mode. Nothing is uploaded. The numbers stay in the browser.'
-		],
-		href: 'https://partnercheck.huba.sk/app/?lang=en',
-		hrefLabel: 'Open the web app',
-		image: {
-			src: '/portfolio/partnercheck-compare.jpg',
-			alt: 'Alice and Mike side by side in the web app, each card their own outer and inner color.',
-			focus: 'center'
-		},
-		gallery: [
-			{
-				src: '/portfolio/partnercheck-about.jpg',
-				alt: 'About screen: six digits become a color, and the same colors can play Tetris, plasma, or lava.'
-			},
-			{
-				src: '/portfolio/partnercheck-tetris.jpg',
-				alt: 'Tetris played in the greens and purple of a contact’s colors.'
-			},
-			{
-				src: '/portfolio/partnercheck-plasma.jpg',
-				alt: 'A plasma field drawn from the same purple and green.'
-			},
-			{
-				src: '/portfolio/partnercheck-form.jpg',
-				alt: 'Adding a contact by name and phone number.'
-			},
-			{
-				src: '/portfolio/partnercheck-app-phone.jpg',
-				alt: 'The web app at phone width, with add-contact and the pro tools.'
-			},
-			{
-				src: '/portfolio/partnercheck.jpg',
-				alt: 'Marketing page: “Coincidence does not exist,” with color cards for three people.'
-			}
-		]
-	},
-	{
-		slug: 'shadowy-quarter',
-		title: 'The Shadowy Quarter',
-		eyebrow: 'Roblox · Lua',
-		summary:
-			'A small game about the Jewish quarter in Třebíč, where I live. Weather, vehicles, a balloon, and church bells that follow the real clock.',
-		role: 'First project in Lua. Built for neighbours and their children, and published on Roblox.',
-		when: '2026',
-		context: 'Place by @shadow_huba. A neighbourhood piece, not a live-ops game.',
-		featured: false,
-		tracks: ['design'],
-		stack: ['Lua', 'Roblox', 'Open Street Map'],
-		did: [
-			'Modelled a walk through the quarter, with keys that change the weather — including rain that can flood.',
-			'Added cars, a bike, a hot-air balloon, and a dragon.',
-			'Synced the tower bells to the real time in Třebíč.',
-			'Used period photographs and short life stories of people who were deported.'
-		],
-		href: 'https://www.roblox.com/games/104300926619211/The-Shadowy-Quarter',
-		hrefLabel: 'Open on Roblox',
-		image: {
-			src: '/portfolio/roblox-square.jpg',
-			alt: 'The square in Třebíč: clock tower, race tracks, and a ferris wheel.',
-			focus: 'center'
-		},
-		gallery: [
-			{
-				src: '/portfolio/roblox-piano.jpg',
-				alt: 'A pianist in the lane, with a line of dancers behind them in sepia toned world.'
-			},
-			{
-				src: '/portfolio/roblox-cat.jpg',
-				alt: 'A black cat with a star on its chest, standing in an alley of the quarter.'
-			},
-			{
-				src: '/portfolio/roblox-photo.jpg',
-				alt: 'A period photograph of the town, placed in the game world.'
-			},
-			{
-				src: '/portfolio/roblox-dragon.jpg',
-				alt: 'A dragon flying through the ferris wheel above the square.'
-			}
-		]
 	}
 ];
 
@@ -778,42 +785,42 @@ export const roles = [
 	{
 		org: 'Rascasone',
 		title: 'Frontend developer, UI/UX designer',
-		when: 'Nov 2024 — present',
+		when: '2024 — 2026',
 		place: 'Prague · remote',
 		text: 'Product design and frontend for client systems. FLEET is the large one; Cermak Trading is the wholesale catalog and CMS rewrite — SvelteKit, PHP API, and Sistim admin.'
 	},
 	{
 		org: 'Chyron',
 		title: 'Frontend developer',
-		when: 'Sep 2023 — Mar 2024',
+		when: '2023 — 2024',
 		place: 'Brno',
-		text: 'Seven months of frontend work for a US broadcast-graphics company.'
+		text: 'Frontend work for a US broadcast-graphics company.'
 	},
 	{
 		org: 'Kedros',
 		title: 'Frontend designer / developer',
-		when: 'Oct 2017 — 2022',
+		when: '2017 — 2022',
 		place: 'Slovakia',
 		text: 'Interface work on product teams, including design and styling for the eZnamka and MYTO.GOV.CZ apps.'
 	},
 	{
 		org: 'JUMP soft',
 		title: 'Frontend developer',
-		when: 'Mar 2012 — 2022',
+		when: '2012 — 2022',
 		place: 'Slovakia',
 		text: 'A decade of CSS, JavaScript, and UI. The public site is the Gatsby and GraphQL piece linked above.'
 	},
 	{
 		org: 'TV5MONDE',
 		title: 'Multimedia designer',
-		when: 'Mar 2013 — 2020',
+		when: '2013 — 2020',
 		place: 'Europe',
 		text: 'Web and screen banners for the broadcaster.'
 	},
 	{
 		org: 'Self-employed',
-		title: 'Studio, then independent',
-		when: 'Dec 2000 — present',
+		title: 'Studio, then independent developer',
+		when: '2000 — present',
 		place: 'Remote · Czech trade licence',
 		text: 'A three-person studio until 2014, then freelance. The employed roles above sat inside that, mostly remote, often in parallel.'
 	}

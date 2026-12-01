@@ -1,17 +1,20 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import PhotoLightbox from '#lib/components/photo-lightbox.svelte';
 	import { Badge } from '#lib/components/ui/badge';
 	import { Button } from '#lib/components/ui/button';
 	import { Separator } from '#lib/components/ui/separator';
+	import { activePageLanguage, resolveProjectImageSrc } from '#lib/languages';
 	import { mediaUrl } from '#lib/media-url';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const project = $derived(data.project);
+	const pageLanguage = $derived(activePageLanguage(page.url, page.shallow?.url));
 	const shots = $derived(
 		[project.image, ...project.gallery].map((shot) => ({
 			...shot,
-			src: mediaUrl(shot.src)
+			src: mediaUrl(resolveProjectImageSrc(project.slug, shot.src, pageLanguage.tag))
 		}))
 	);
 	let photo = $state<number | null>(null);
@@ -36,7 +39,7 @@
 			aria-label="View larger: {project.image.alt}"
 			onclick={() => (photo = 0)}
 		>
-			<img src={mediaUrl(project.image.src)} alt="" class="w-full" />
+			<img src={shots[0].src} alt="" class="w-full" />
 		</button>
 		<figcaption class="text-sm leading-relaxed text-muted-foreground">{project.image.alt}</figcaption>
 	</figure>

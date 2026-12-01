@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { page } from '$app/state';
+	import { activePageLanguage, resolveProjectImageSrc } from '#lib/languages';
 	import { mediaUrl } from '#lib/media-url';
 	import {
 		earlier,
@@ -14,6 +16,7 @@
 	} from '#lib/profile';
 
 	const allProjects = projects;
+	const pageLanguage = $derived(activePageLanguage(page.url, page.shallow?.url));
 	const skillGroupsCore = skillGroups.filter((group) => group.title !== 'With AI');
 	const withAiSkills = skillGroups.find((group) => group.title === 'With AI');
 </script>
@@ -57,7 +60,9 @@
 					<a href="/work/{project.slug}" class="cv-project__thumb-link shrink-0">
 						<img
 							class="cv-project__thumb"
-							src={mediaUrl(project.image.src)}
+							src={mediaUrl(
+								resolveProjectImageSrc(project.slug, project.image.src, pageLanguage.tag)
+							)}
 							alt=""
 							loading="lazy"
 							decoding="async"

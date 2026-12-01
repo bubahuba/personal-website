@@ -15,8 +15,8 @@
 	} from '#lib/home-intro';
 	import { setContext } from 'svelte';
 	import { mountHomeIntroScroll } from '#lib/home-intro-scroll';
-	import { applyDocumentLanguage, languageFromLocale } from '#lib/languages';
-	import { mediaUrl } from '#lib/media-url';
+	import { activePageLanguage, applyDocumentLanguage, resolveProjectImageSrc } from '#lib/languages';
+	import { absoluteMediaUrl, mediaUrl } from '#lib/media-url';
 	import { person, site, type Project, type Shot } from '#lib/profile';
 	import type { LayoutProps } from './$types';
 
@@ -40,10 +40,7 @@
 		introProgress >= 0.98 ? 0 : Math.max(0.15, 1 - introProgress * 0.9)
 	);
 
-	const pageLanguage = $derived.by(() => {
-		const url = page.shallow?.url ?? page.url;
-		return languageFromLocale(url.searchParams.get('lang'));
-	});
+	const pageLanguage = $derived(activePageLanguage(page.url, page.shallow?.url));
 
 	$effect(() => {
 		applyDocumentLanguage(pageLanguage);
@@ -134,7 +131,12 @@
 		if (project) return [project.image, ...project.gallery];
 		return [{ src: person.portrait, alt: person.name }];
 	});
-	const image = $derived(`${site.origin}${mediaUrl(ogShots[0].src)}`);
+	const heroShotSrc = $derived(
+		project
+			? resolveProjectImageSrc(project.slug, ogShots[0].src, pageLanguage.tag)
+			: ogShots[0].src
+	);
+	const image = $derived(absoluteMediaUrl(site.origin, heroShotSrc));
 	const imageAlt = $derived(ogShots[0].alt);
 	const url = $derived(`${site.origin}${page.url.pathname}`);
 
@@ -167,10 +169,14 @@
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={url} />
-	{#each ogShots as shot (shot.src)}
-		<meta property="og:image" content={`${site.origin}${shot.src}`} />
+	{#each ogShots as shot, index (shot.src)}
+		{@const resolved =
+			project && index === 0
+				? resolveProjectImageSrc(project.slug, shot.src, pageLanguage.tag)
+				: shot.src}
+		<meta property="og:image" content={absoluteMediaUrl(site.origin, resolved)} />
 		<meta property="og:image:alt" content={shot.alt} />
-		<meta property="og:image:type" content={imageMime(shot.src)} />
+		<meta property="og:image:type" content={imageMime(resolved)} />
 	{/each}
 	{#if !project}
 		<meta property="og:image:width" content="1800" />

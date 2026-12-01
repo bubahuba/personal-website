@@ -1,3 +1,5 @@
+import { browser } from '$app/environment';
+
 /**
  * Page copy is English. Labels match PartnerCheck’s language menu.
  * Locales are BCP 47; tags are what Chrome’s Translator API accepts.
@@ -48,4 +50,58 @@ export function languageFromLocale(value: string | null | undefined): Language {
 	if (!value) return sourceLanguage;
 	const needle = value.toLowerCase();
 	return languages.find((language) => language.locale.toLowerCase() === needle) ?? sourceLanguage;
+}
+
+/** Active UI language from the page URL; prerender/SSR defaults to English (`searchParams` is client-only). */
+export function activePageLanguage(pageUrl: URL, shallowUrl?: URL | null): Language {
+	if (!browser) return sourceLanguage;
+	const url = shallowUrl ?? pageUrl;
+	return languageFromLocale(url.searchParams.get('lang'));
+}
+
+/** PartnerCheck haiku SVG filenames under `public/haiku/` (paths use `cz` and `ua`, not `cs` / `uk`). */
+const partnerCheckHaikuLocales = new Set([
+	'en',
+	'cz',
+	'sk',
+	'pl',
+	'hu',
+	'fr',
+	'it',
+	'es',
+	'ja',
+	'zh',
+	'hi',
+	'nl',
+	'de',
+	'pt',
+	'ua',
+	'ar',
+	'he'
+]);
+
+const partnerCheckHaikuLocaleByTag: Record<string, string> = {
+	cs: 'cz',
+	uk: 'ua'
+};
+
+export function partnerCheckHaikuLocaleFromTag(languageTag: string): string {
+	const locale = partnerCheckHaikuLocaleByTag[languageTag] ?? languageTag;
+	return partnerCheckHaikuLocales.has(locale) ? locale : 'en';
+}
+
+export function partnerCheckHaikuUrl(languageTag: string): string {
+	const locale = partnerCheckHaikuLocaleFromTag(languageTag);
+	return `https://partnercheck.huba.sk/haiku/haiku-${locale}.svg`;
+}
+
+export function resolveProjectImageSrc(
+	projectSlug: string,
+	src: string,
+	languageTag: string
+): string {
+	if (projectSlug === 'partnercheck' && src.includes('/haiku/haiku-')) {
+		return partnerCheckHaikuUrl(languageTag);
+	}
+	return src;
 }

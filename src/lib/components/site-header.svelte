@@ -157,35 +157,37 @@
 	)}
 
 >
-	<div class="site-header__bar mx-auto flex w-full max-w-6xl items-center gap-4 px-5 py-3">
-		<div class="site-header__brand-wrap relative shrink-0">
+	<div
+		class="site-header__bar mx-auto flex w-full max-w-6xl items-center gap-2 overflow-x-clip px-4 py-3 md:gap-4 md:px-5"
+	>
+		<div class="site-header__brand-wrap relative min-w-0 flex-1 md:flex-none md:shrink-0">
 			<div data-site-header-brand-slot class="site-header__brand-slot" aria-hidden="true"></div>
 			<a
 				href="/"
 				data-site-header-brand
-				class="site-header__brand flex items-center gap-3"
+				class="site-header__brand flex min-w-0 items-center gap-2 md:gap-3"
 				onclick={onBrandClick}
 			>
 			<span class="site-header__brand-mark-wrap inline-flex shrink-0 items-center justify-center">
 				<Mark
 					clipSuffix="brand"
-					class="site-header__brand-mark mark--hero text-4xl"
+					class="site-header__brand-mark mark--hero text-3xl md:text-4xl"
 					portrait={mediaUrl(person.portrait)}
 				/>
 			</span>
-			<span class="site-header__brand-titles flex flex-col leading-none">
+			<span class="site-header__brand-titles flex min-w-0 flex-col leading-none">
 				<span
-					class="site-header__brand-name font-serif tracking-tight sign notranslate text-2xl"
+					class="site-header__brand-name truncate font-serif tracking-tight sign notranslate text-xl md:text-2xl"
 					>{person.name}</span
 				>
 				<span
-					class="site-header__brand-tagline mt-1 text-xs tracking-wide text-muted-foreground"
+					class="site-header__brand-tagline mt-1 hidden truncate text-xs tracking-wide text-muted-foreground md:block"
 					>Design-trained full-stack developer</span
 				>
 			</span>
 			</a>
 		</div>
-		<div class="site-header__chrome ms-auto flex min-w-0 items-center gap-2">
+		<div class="site-header__chrome ms-auto flex shrink-0 items-center gap-1 md:gap-2">
 			{#if isProjectDetail && projectPage}
 				<nav
 					bind:this={desktopBreadcrumbNav}

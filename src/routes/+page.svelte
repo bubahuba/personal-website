@@ -271,6 +271,6 @@
 
 <IframeLightbox
 	bind:open={tour}
-	src="https://360.huba.sk"
-	title="360° view of the Třebíč Jewish quarter"
+	src="https://trebic.zijemevzidech.cz/#@49.21777,15.87826,0.06"
+	title="360° view of the Třebíč Jewish quarter. Check streetview in https://360.huba.sk"
 />

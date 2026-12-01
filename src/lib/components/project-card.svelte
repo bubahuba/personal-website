@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { Badge } from '#lib/components/ui/badge';
 	import {
 		Card,
@@ -7,17 +8,23 @@
 		CardHeader,
 		CardTitle
 	} from '#lib/components/ui/card';
+	import { activePageLanguage, resolveProjectImageSrc } from '#lib/languages';
 	import { mediaUrl } from '#lib/media-url';
 	import type { Project } from '#lib/profile';
 
 	let { project }: { project: Project } = $props();
+
+	const pageLanguage = $derived(activePageLanguage(page.url, page.shallow?.url));
+	const imageSrc = $derived(
+		mediaUrl(resolveProjectImageSrc(project.slug, project.image.src, pageLanguage.tag))
+	);
 </script>
 
 <a href="/work/{project.slug}" class="group block h-full">
 	<Card class="h-full pt-0!">
 		<div class="home-photo aspect-[16/10] overflow-hidden">
 			<img
-				src={mediaUrl(project.image.src)}
+				src={imageSrc}
 				alt={project.image.alt}
 				class="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105 {project.image.focus ===
 				'center'
