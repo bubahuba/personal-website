@@ -6,19 +6,49 @@
 	import { Separator } from '#lib/components/ui/separator';
 	import { activePageLanguage, resolveProjectImageSrc } from '#lib/languages';
 	import { mediaUrl } from '#lib/media-url';
+	import type { Shot } from '#lib/profile';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const project = $derived(data.project);
 	const pageLanguage = $derived(activePageLanguage(page.url, page.shallow?.url));
+	const heroSrc = $derived(
+		mediaUrl(resolveProjectImageSrc(project.slug, project.image.src, pageLanguage.tag))
+	);
 	const shots = $derived(
-		[project.image, ...project.gallery].map((shot) => ({
-			...shot,
-			src: mediaUrl(resolveProjectImageSrc(project.slug, shot.src, pageLanguage.tag))
-		}))
+		[project.image, ...project.gallery]
+			.filter((shot) => !shot.video)
+			.map((shot) => ({
+				...shot,
+				src: mediaUrl(resolveProjectImageSrc(project.slug, shot.src, pageLanguage.tag))
+			}))
 	);
 	let photo = $state<number | null>(null);
+
+	function openShot(shot: Shot) {
+		const index = shots.findIndex((item) => item.alt === shot.alt);
+		if (index >= 0) photo = index;
+	}
 </script>
+
+{#snippet clip(shot: Shot, poster: string)}
+	<video
+		class="w-full rounded-xl border bg-muted"
+		controls
+		muted
+		playsinline
+		preload="metadata"
+		{poster}
+		aria-label={shot.alt}
+	>
+		{#if shot.video}
+			<source src={shot.video} type="video/webm" />
+		{/if}
+		{#if shot.captions}
+			<track kind="captions" srclang="en" label="English" src={shot.captions} />
+		{/if}
+	</video>
+{/snippet}
 
 <svelte:head>
 	<title>{project.title} — Peter Huba</title>
@@ -28,20 +58,26 @@
 <article class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 py-10">
 	<header class="flex max-w-3xl flex-col gap-4">
 		<p class="text-xs tracking-wide text-muted-foreground uppercase">{project.eyebrow}</p>
-		<h1 class="font-serif text-5xl tracking-tight text-balance notranslate">{project.title}</h1>
+		<h1 class="notranslate font-serif text-5xl tracking-tight text-balance">{project.title}</h1>
 		<p class="text-lg leading-relaxed text-foreground/85">{project.summary}</p>
 	</header>
 
 	<figure class="flex flex-col gap-2">
-		<button
-			type="button"
-			class="overflow-hidden rounded-xl border text-left"
-			aria-label="View larger: {project.image.alt}"
-			onclick={() => (photo = 0)}
-		>
-			<img src={shots[0].src} alt="" class="w-full" />
-		</button>
-		<figcaption class="text-sm leading-relaxed text-muted-foreground">{project.image.alt}</figcaption>
+		{#if project.image.video}
+			{@render clip(project.image, heroSrc)}
+		{:else}
+			<button
+				type="button"
+				class="overflow-hidden rounded-xl border text-left"
+				aria-label="View larger: {project.image.alt}"
+				onclick={() => openShot(project.image)}
+			>
+				<img src={heroSrc} alt="" class="w-full" />
+			</button>
+		{/if}
+		<figcaption class="text-sm leading-relaxed text-muted-foreground">
+			{project.image.alt}
+		</figcaption>
 	</figure>
 
 	<div class="grid gap-10 md:grid-cols-[16rem_1fr]">
@@ -61,12 +97,14 @@
 			{#if project.href || (project.extraLinks?.length ?? 0) > 0}
 				<div class="flex flex-col gap-2">
 					{#if project.href}
-						<Button href={project.href} target="_blank" rel="noreferrer">{project.hrefLabel}</Button>
+						<Button href={project.href} target="_blank" rel="noreferrer">
+							{project.hrefLabel}
+						</Button>
 					{/if}
 					{#each project.extraLinks ?? [] as link (link.href)}
-						<Button variant="outline" href={link.href} target="_blank" rel="noreferrer"
-							>{link.label}</Button
-						>
+						<Button variant="outline" href={link.href} target="_blank" rel="noreferrer">
+							{link.label}
+						</Button>
 					{/each}
 				</div>
 			{/if}
@@ -88,7 +126,7 @@
 
 			<div class="flex flex-col gap-3">
 				<h2 class="font-serif text-2xl">Technologies</h2>
-				<div class="flex flex-wrap gap-1.5 notranslate">
+				<div class="notranslate flex flex-wrap gap-1.5">
 					{#each project.stack as item (item)}
 						<Badge variant="secondary" class="notranslate">{item}</Badge>
 					{/each}
@@ -100,20 +138,27 @@
 	{#if project.gallery.length}
 		<Separator />
 		<div class="grid gap-6 md:grid-cols-2">
-			{#each project.gallery as shot, i (shot.src)}
-				<figure class="flex flex-col gap-2">
-					<button
-						type="button"
-						class="overflow-hidden rounded-xl border text-left cursor-pointer group"
-						aria-label="View larger: {shot.alt}"
-						onclick={() => (photo = i + 1)}
-					>
-						<img
-							src={mediaUrl(shot.src)}
-							alt=""
-							class="max-h-[32rem] w-full bg-muted object-cover group-hover:scale-105 transition-transform duration-500 object-center"
-						/>
-					</button>
+			{#each project.gallery as shot (shot.video ?? shot.src)}
+				<figure class="flex flex-col gap-2 {shot.video ? 'md:col-span-2' : ''}">
+					{#if shot.video}
+						{@render clip(shot, mediaUrl(shot.src))}
+					{:else}
+						<button
+							type="button"
+							class="group cursor-pointer overflow-hidden rounded-xl border text-left"
+							aria-label="View larger: {shot.alt}"
+							onclick={() => openShot(shot)}
+						>
+							<img
+								src={mediaUrl(shot.src)}
+								alt=""
+								class="max-h-[32rem] w-full bg-muted object-center transition-transform duration-500 group-hover:scale-105 {shot.fit ===
+								'contain'
+									? 'object-contain'
+									: 'object-cover'}"
+							/>
+						</button>
+					{/if}
 					<figcaption class="text-sm leading-relaxed text-muted-foreground">{shot.alt}</figcaption>
 				</figure>
 			{/each}

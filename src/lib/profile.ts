@@ -4,6 +4,12 @@ export type Shot = {
 	src: string;
 	alt: string;
 	focus?: 'top' | 'center';
+	/** How a still sits in the gallery. Portrait screens use `contain` so the frame is not cropped. */
+	fit?: 'contain';
+	/** Silent screen recording. `src` is the poster still. */
+	video?: string;
+	/** WebVTT captions for `video`. */
+	captions?: string;
 };
 
 export type Project = {
@@ -122,7 +128,7 @@ export const projects: Project[] = [
 		gallery: [
 			{
 				src: '/portfolio/partnercheck-compare.jpg',
-				alt: 'Alice and Mike side by side in the web app, each card their own outer and inner color.',
+				alt: 'Alice and Mike side by side in the web app, each card their own outer and inner color.'
 			},
 			{
 				src: '/portfolio/partnercheck-about.jpg',
@@ -224,8 +230,7 @@ export const projects: Project[] = [
 		eyebrow: 'Žijeme v Židech · 2026',
 		summary:
 			'Streets and roofs you know by heart, suddenly like a small town seen from above: an isometric pixel map of Třebíč in a SimCity 2000 mood. Pick a quarter, click between blocks and churches, and notice again how neatly the city is laid out.',
-		role:
-			'Built this city instance on Adam Klatovský’s open-source izomapa stack: municipal data, dominant buildings, tile rendering, and the hosted viewer.',
+		role: 'Built this city instance on Adam Klatovský’s open-source izomapa stack: municipal data, dominant buildings, tile rendering, and the hosted viewer.',
 		when: '2026',
 		context: 'trebic.zijemevzidech.cz · neighbourhood association in the Jewish quarter.',
 		featured: true,
@@ -293,7 +298,8 @@ export const projects: Project[] = [
 			'A Czech bulk wholesaler of screws and stainless fasteners. The old site was PHP, tables, and legacy URLs — I am replacing it with a new public front end, a REST API, and an admin area called Sistim, without throwing away twenty years of catalog data.',
 		role: 'UI/UX, SvelteKit frontend, PHP API, and the Sistim admin. Primary author, with Cursor in the loop.',
 		when: '2025–2026',
-		context: 'Cermak Trading s.r.o., Račerovice. Czech public; machine translation to many languages on the client.',
+		context:
+			'Cermak Trading s.r.o., Račerovice. Czech public; machine translation to many languages on the client.',
 		featured: true,
 		tracks: ['fullstack', 'design', 'ai'],
 		stack: [
@@ -601,6 +607,61 @@ export const projects: Project[] = [
 		]
 	},
 	{
+		slug: 'last-good-plan',
+		title: 'My last good plan',
+		eyebrow: 'Kolobeh života · 2024',
+		summary:
+			'A quiet place for your own last wishes. You write where you want to be, who should be near, and how you imagine the farewell. Slow on purpose. You can leave and come back.',
+		role: 'Concept, interface, and the app. The draft stays on the device until you share a PDF.',
+		when: '2024',
+		context: 'A personal message for people you love. Not a legal will.',
+		featured: false,
+		tracks: ['design', 'fullstack'],
+		stack: ['React', 'TypeScript', 'Vite', 'i18next', 'react-pdf', 'PWA'],
+		did: [
+			'Opened with a short page that asks you to pause, then a plan you fill in your own time: place, the days near the end, the farewell, people, and things.',
+			'Kept the name, the portrait, and every answer in the browser. Nothing is sent until you download a PDF to hand to someone.',
+			'Same page in light and dark, and on a phone, with room to write one line and stop.',
+			'The PDF is your wording, in the language you chose. A binding will or a healthcare directive stays a separate document.'
+		],
+		note: 'The draft lives only in this browser. Clearing the site’s stored data deletes it.',
+		href: 'https://plan.rgb.sk',
+		hrefLabel: 'Open the plan',
+		image: {
+			src: '/portfolio/plan-intro.png',
+			alt: 'Opening page, “A quiet place”: a short invitation to pause, and a button that leads into the plan.',
+			focus: 'center'
+		},
+		gallery: [
+			{
+				src: '/portfolio/plan.png',
+				video: '/portfolio/plan-screen.webm',
+				captions: '/portfolio/plan-screen.vtt',
+				alt: 'A slow scroll through the plan: your name, a short note to the people you love, then the place you want to be.'
+			},
+			{
+				src: '/portfolio/plan.png',
+				alt: 'The plan in light mode: a portrait, your name, and the title “My last good plan,” with a clock and gears in the margin.',
+				focus: 'center'
+			},
+			{
+				src: '/portfolio/plan-dark.png',
+				alt: 'The same plan in dark mode, on a deep blue field, with a gold ring around the portrait.',
+				focus: 'center'
+			},
+			{
+				src: '/portfolio/plan-mobile.jpg',
+				alt: 'Phone width, light: name, title, and the start of a short introduction, stacked under the portrait.',
+				fit: 'contain'
+			},
+			{
+				src: '/portfolio/plan-dark-mobile.jpg',
+				alt: 'The same phone layout in dark mode.',
+				fit: 'contain'
+			}
+		]
+	},
+	{
 		slug: 'eznamka',
 		title: 'eZnamka',
 		eyebrow: 'Kedros · design',
@@ -777,7 +838,14 @@ export const skillGroups = [
 	},
 	{
 		title: 'With AI',
-		items: ['Cursor', 'Global agent skills', 'Per project skills', 'Hooks', 'Dedicated subagents', 'Code review of generated work']
+		items: [
+			'Cursor',
+			'Global agent skills',
+			'Per project skills',
+			'Hooks',
+			'Dedicated subagents',
+			'Code review of generated work'
+		]
 	}
 ];
 
@@ -875,8 +943,16 @@ export const languages = [
 ] as const;
 
 const earlierSites = [
-	{ href: 'https://opobchod.cz/', label: 'opobchod.cz', note: 'HTML remake of an early shop made in Flash. 2007. Build only.' },
-	{ href: 'https://ruudvanmegen.nl/', label: 'ruudvanmegen.nl', note: 'ExpressionEngine 1, 2008. Build only.' },
+	{
+		href: 'https://opobchod.cz/',
+		label: 'opobchod.cz',
+		note: 'HTML remake of an early shop made in Flash. 2007. Build only.'
+	},
+	{
+		href: 'https://ruudvanmegen.nl/',
+		label: 'ruudvanmegen.nl',
+		note: 'ExpressionEngine 1, 2008. Build only.'
+	},
 	{
 		href: 'https://vanmegentrading.nl/',
 		label: 'vanmegentrading.nl',
@@ -887,7 +963,11 @@ const earlierSites = [
 		label: 'banskastanica.sk',
 		note: 'ExpressionEngine 1, 2009. Design and build.'
 	},
-	{ href: 'https://www.fokbros.nl/', label: 'fokbros.nl', note: 'ExpressionEngine 2, 2010. Build only.' },
+	{
+		href: 'https://www.fokbros.nl/',
+		label: 'fokbros.nl',
+		note: 'ExpressionEngine 2, 2010. Build only.'
+	},
 	{
 		href: 'https://www.retart.sk/',
 		label: 'retart.sk',

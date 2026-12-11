@@ -27,6 +27,19 @@ export function homeIntroProgress(scrollY: number, range: number): number {
 /** If user landed past this offset, skip the intro scrub (treat as complete). */
 export const HOME_INTRO_SKIP_SCROLL = 48;
 
+/** Keep scrub layout latched while scroll anchoring settles above `homeIntroScrollRange`. */
+export const HOME_INTRO_SCRUB_EXIT_SLACK = HOME_INTRO_SKIP_SCROLL;
+
+export function homeIntroScrubbing(
+	scrollY: number,
+	range: number,
+	wasScrubbing: boolean
+): boolean {
+	if (range <= 0) return false;
+	if (scrollY < range) return true;
+	return wasScrubbing && scrollY < range + HOME_INTRO_SCRUB_EXIT_SLACK;
+}
+
 export function siteHeaderScrollPadding(): number {
 	const header = document.querySelector('header');
 	if (!header) return 96;

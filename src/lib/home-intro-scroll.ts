@@ -1,4 +1,4 @@
-import { homeIntroProgress, homeIntroScrollRange } from './home-intro';
+import { homeIntroProgress, homeIntroScrubbing, homeIntroScrollRange } from './home-intro';
 
 type IntroMetrics = {
 	range: number;
@@ -74,9 +74,9 @@ function applyFrame(
 	slot: HTMLElement | null,
 	root: HTMLElement,
 	metrics: IntroMetrics,
-	p: number
+	p: number,
+	scrubbing: boolean
 ) {
-	const scrubbing = p < 1;
 	const vw = window.innerWidth;
 	const introCx = vw / 2;
 	const introCy = introCenterY(window.innerHeight);
@@ -154,6 +154,7 @@ export type HomeIntroScrollOptions = {
 export function mountHomeIntroScroll({ root, enabled, onProgress }: HomeIntroScrollOptions): () => void {
 	let metrics: IntroMetrics | null = null;
 	let raf = 0;
+	let wasScrubbing = false;
 
 	const els = () => {
 		const brand = document.querySelector<HTMLElement>('[data-site-header-brand]');
@@ -198,6 +199,7 @@ export function mountHomeIntroScroll({ root, enabled, onProgress }: HomeIntroScr
 	const frame = () => {
 		raf = 0;
 		if (!enabled()) {
+			wasScrubbing = false;
 			root.style.setProperty('--home-intro-p', '1');
 			onProgress?.(1);
 			const found = els();
@@ -222,7 +224,12 @@ export function mountHomeIntroScroll({ root, enabled, onProgress }: HomeIntroScr
 		if (!metrics) remeasure();
 		if (!metrics) return;
 
-		const p = homeIntroProgress(window.scrollY, metrics.range);
+		const scrollY = window.scrollY;
+		const scrubbing = homeIntroScrubbing(scrollY, metrics.range, wasScrubbing);
+		const scrubToggled = scrubbing !== wasScrubbing;
+		const scrollYBeforeToggle = scrubToggled ? scrollY : null;
+
+		let p = homeIntroProgress(scrollY, metrics.range);
 		const found = els();
 		if (!found) return;
 
@@ -234,8 +241,30 @@ export function mountHomeIntroScroll({ root, enabled, onProgress }: HomeIntroScr
 			found.slot,
 			root,
 			metrics,
-			p
+			p,
+			scrubbing
 		);
+
+		if (scrubToggled && scrollYBeforeToggle !== null) {
+			const drift = window.scrollY - scrollYBeforeToggle;
+			if (Math.abs(drift) > 0.5) {
+				window.scrollTo(0, scrollYBeforeToggle);
+				p = homeIntroProgress(scrollYBeforeToggle, metrics.range);
+				applyFrame(
+					found.brand,
+					found.mark,
+					found.nameEl,
+					found.tagEl,
+					found.slot,
+					root,
+					metrics,
+					p,
+					scrubbing
+				);
+			}
+		}
+
+		wasScrubbing = scrubbing;
 		onProgress?.(p);
 	};
 

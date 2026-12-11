@@ -1,5 +1,3 @@
-import { browser } from '$app/environment';
-
 /**
  * Page copy is English. Labels match PartnerCheck’s language menu.
  * Locales are BCP 47; tags are what Chrome’s Translator API accepts.
@@ -52,9 +50,13 @@ export function languageFromLocale(value: string | null | undefined): Language {
 	return languages.find((language) => language.locale.toLowerCase() === needle) ?? sourceLanguage;
 }
 
+type PageUrlLike = {
+	searchParams: Pick<URLSearchParams, 'get'>;
+};
+
 /** Active UI language from the page URL; prerender/SSR defaults to English (`searchParams` is client-only). */
-export function activePageLanguage(pageUrl: URL, shallowUrl?: URL | null): Language {
-	if (!browser) return sourceLanguage;
+export function activePageLanguage(pageUrl: PageUrlLike, shallowUrl?: PageUrlLike | null): Language {
+	if (typeof window === 'undefined') return sourceLanguage;
 	const url = shallowUrl ?? pageUrl;
 	return languageFromLocale(url.searchParams.get('lang'));
 }

@@ -296,6 +296,7 @@
 
 .site-header__brand-wrap {
 	position: relative;
+	overflow-anchor: none;
 }
 
 .site-header__brand-slot {

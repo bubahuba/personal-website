@@ -11,6 +11,7 @@ node_modules
 # OS
 .DS_Store
 Thumbs.db
+.vscode
 
 # Env
 .env
@@ -25,3 +26,4 @@ vite.config.ts.timestamp-*
 # Webp generated from static/portfolio and static/img sources (vite.static-webp)
 /static/portfolio/*.webp
 /static/img/*.webp
+.yarn/*

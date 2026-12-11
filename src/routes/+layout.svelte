@@ -15,7 +15,11 @@
 	} from '#lib/home-intro';
 	import { setContext } from 'svelte';
 	import { mountHomeIntroScroll } from '#lib/home-intro-scroll';
-	import { activePageLanguage, applyDocumentLanguage, resolveProjectImageSrc } from '#lib/languages';
+	import {
+		activePageLanguage,
+		applyDocumentLanguage,
+		resolveProjectImageSrc
+	} from '#lib/languages';
 	import { absoluteMediaUrl, mediaUrl } from '#lib/media-url';
 	import { person, site, type Project, type Shot } from '#lib/profile';
 	import type { LayoutProps } from './$types';
@@ -128,8 +132,15 @@
 	const title = $derived(project?.title ? `${project.title} — ${person.name}` : site.title);
 	const description = $derived(project?.summary ?? site.description);
 	const ogShots = $derived.by((): Shot[] => {
-		if (project) return [project.image, ...project.gallery];
-		return [{ src: person.portrait, alt: person.name }];
+		const list = project
+			? [project.image, ...project.gallery]
+			: [{ src: person.portrait, alt: person.name }];
+		const bySrc = new Map<string, Shot>();
+		for (const shot of list) {
+			const prev = bySrc.get(shot.src);
+			if (!prev || (prev.video && !shot.video)) bySrc.set(shot.src, shot);
+		}
+		return [...bySrc.values()];
 	});
 	const heroShotSrc = $derived(
 		project
@@ -202,7 +213,7 @@
 		onScrollHint={scrollIntroHint}
 	/>
 	<SiteHeader {introProgress} introScrollActive={introScrollEnabled && introProgress < 1} />
-	<div class="flex flex-1 flex-col home-surface">
+	<div class="home-surface flex flex-1 flex-col">
 		<main class="flex-1">
 			{#if home}
 				<div
