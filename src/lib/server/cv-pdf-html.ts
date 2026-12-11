@@ -1,4 +1,11 @@
+import sharp from 'sharp';
+
 const IMG_SRC = /\ssrc="(\/[^"?#]+\.(?:jpg|jpeg|png|webp|gif|svg))"/gi;
+
+/** CV project thumbs render at ~4rem×2.4rem; 2× is enough for print PDF. */
+const CV_PDF_IMAGE_MAX_WIDTH = 160;
+const CV_PDF_IMAGE_MAX_HEIGHT = 100;
+const CV_PDF_JPEG_QUALITY = 82;
 
 function mimeFromPath(path: string): string {
 	if (path.endsWith('.png')) return 'image/png';
@@ -34,13 +41,36 @@ export function resolveCvAssetHref(href: string, pagePath = '/cv'): string {
 
 const LINK_TAG = /<link\b[^>]*>/gi;
 
+function isRasterImagePath(path: string): boolean {
+	return /\.(jpe?g|png|webp|gif)$/i.test(path);
+}
+
+async function rasterImageDataUrl(buf: Buffer): Promise<string> {
+	const resized = await sharp(buf)
+		.rotate()
+		.resize(CV_PDF_IMAGE_MAX_WIDTH, CV_PDF_IMAGE_MAX_HEIGHT, {
+			fit: 'inside',
+			withoutEnlargement: true
+		})
+		.jpeg({ quality: CV_PDF_JPEG_QUALITY, mozjpeg: true })
+		.toBuffer();
+	return `data:image/jpeg;base64,${resized.toString('base64')}`;
+}
+
 async function toDataUrl(path: string, fetchFn: FetchFn): Promise<string | null> {
 	const res = await fetchFn(path);
 	if (!res.ok) return null;
+	const buf = Buffer.from(await res.arrayBuffer());
+	if (isRasterImagePath(path)) {
+		try {
+			return await rasterImageDataUrl(buf);
+		} catch {
+			// fall through with original bytes if sharp cannot decode
+		}
+	}
 	const mime =
 		res.headers.get('content-type')?.split(';')[0]?.trim() ?? mimeFromPath(path);
-	const b64 = Buffer.from(await res.arrayBuffer()).toString('base64');
-	return `data:${mime};base64,${b64}`;
+	return `data:${mime};base64,${buf.toString('base64')}`;
 }
 
 /** Playwright cannot load assets from the prerender host; inline them for PDF rendering. */
