@@ -102,7 +102,13 @@
 						</Button>
 					{/if}
 					{#each project.extraLinks ?? [] as link (link.href)}
-						<Button variant="outline" href={link.href} target="_blank" rel="noreferrer">
+						<Button
+							variant="outline"
+							href={link.href}
+							target={link.download ? undefined : '_blank'}
+							rel={link.download ? undefined : 'noreferrer'}
+							download={link.download ? '' : undefined}
+						>
 							{link.label}
 						</Button>
 					{/each}

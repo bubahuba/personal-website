@@ -44,9 +44,9 @@
 		<div class="cv-doc__meta notranslate">
 			<a class="cv-link" href={`mailto:${person.email}`}>{person.email}</a>
 			<a class="cv-link" href={person.phoneHref}>{person.phone}</a>
-			<a class="cv-link" href={person.linkedin} target="_blank" rel="noreferrer"
-				>{person.linkedinLabel}</a
-			>
+			<a class="cv-link" href={person.linkedin} target="_blank" rel="noreferrer">
+				{person.linkedinLabel}
+			</a>
 			<a class="cv-link" href={site.origin} target="_blank" rel="noreferrer">huba.sk</a>
 			<span>{person.place}</span>
 		</div>
@@ -77,18 +77,21 @@
 						{#if project.href || (project.extraLinks?.length ?? 0) > 0}
 							<p class="cv-project__links">
 								{#if project.href}
-									<a
-										class="cv-link"
-										href={project.href}
-										target="_blank"
-										rel="noreferrer"
-									>
+									<a class="cv-link" href={project.href} target="_blank" rel="noreferrer">
 										{project.hrefLabel ?? 'Live site'}
 									</a>
 								{/if}
-								{#each project.extraLinks ?? [] as link, i (link.href)}
+								{#each project.extraLinks ?? [] as link (link.href)}
 									<span class="text-muted-foreground"> · </span>
-									<a class="cv-link" href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
+									<a
+										class="cv-link"
+										href={link.href}
+										target={link.download ? undefined : '_blank'}
+										rel={link.download ? undefined : 'noreferrer'}
+										download={link.download ? '' : undefined}
+									>
+										{link.label}
+									</a>
 								{/each}
 								<span class="text-muted-foreground"> · </span>
 								<a class="cv-link" href="/work/{project.slug}">Case study</a>
@@ -164,10 +167,10 @@
 			<div>
 				<h3>Teaching</h3>
 				<p class="mt-1 text-foreground/80">
-					From 2002 to 2018, web and multimedia at art and design schools — bridging what a
-					designer draws and what an engineer can ship.
+					From 2002 to 2018, web and multimedia at art and design schools — bridging what a designer
+					draws and what an engineer can ship.
 				</p>
-				<ul class="mt-2 flex flex-col gap-1.5 ps-0 list-none">
+				<ul class="mt-2 flex list-none flex-col gap-1.5 ps-0">
 					{#each teaching as post (post.org)}
 						<li>
 							<p class="font-medium">{post.org}</p>
@@ -178,7 +181,7 @@
 			</div>
 			<div>
 				<h3>Education</h3>
-				<ul class="mt-1 flex flex-col gap-1.5 ps-0 list-none">
+				<ul class="mt-1 flex list-none flex-col gap-1.5 ps-0">
 					{#each education as school (school.school)}
 						<li>
 							<p class="font-medium">{school.school}</p>
@@ -189,7 +192,7 @@
 					{/each}
 				</ul>
 				<h3 class="mt-3">Languages</h3>
-				<ul class="mt-1 flex flex-col gap-0.5 ps-0 list-none text-[0.75rem]">
+				<ul class="mt-1 flex list-none flex-col gap-0.5 ps-0 text-[0.75rem]">
 					{#each languages as [language, level] (language)}
 						<li class="flex justify-between gap-3 border-b border-foreground/10 py-0.5">
 							<span>{language}</span>
@@ -209,11 +212,13 @@
 				{#each earlier as item (item.href)}
 					<li>
 						<a
-							class="cv-link font-medium notranslate"
+							class="cv-link notranslate font-medium"
 							href={item.href}
 							target="_blank"
-							rel="noreferrer">{item.label}</a
+							rel="noreferrer"
 						>
+							{item.label}
+						</a>
 						<span class="text-muted-foreground"> — {item.note}</span>
 					</li>
 				{/each}
@@ -232,12 +237,12 @@
 			I prefer employment to a string of short contracts. Independent since 2000; ready to stay with
 			one team.
 		</p>
-		<div class="cv-doc__meta mt-3 notranslate">
+		<div class="cv-doc__meta notranslate mt-3">
 			<a class="cv-link" href={`mailto:${person.email}`}>{person.email}</a>
 			<a class="cv-link" href={person.phoneHref}>{person.phone}</a>
-			<a class="cv-link" href={person.linkedin} target="_blank" rel="noreferrer"
-				>{person.linkedinLabel}</a
-			>
+			<a class="cv-link" href={person.linkedin} target="_blank" rel="noreferrer">
+				{person.linkedinLabel}
+			</a>
 		</div>
 	</section>
 </article>
