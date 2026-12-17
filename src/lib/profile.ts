@@ -55,6 +55,48 @@ export const workProminentCount = 6;
 
 export const projects: Project[] = [
 	{
+		slug: 'video-feedback',
+		title: 'CRT video feedback',
+		eyebrow: 'Personal',
+		summary:
+			'A nostalgic need for the analogue video feedback effect — a camera pointed at its own monitor — turned into a live loop, so it can be used in VJing as a generative layer.',
+		role: 'Own instrument. The feedback shader, the camera controls, and the page it fills.',
+		when: '2026',
+		context: 'feedback.rgb.sk. Fullscreen, nothing to sign in to. Leave it running.',
+		featured: false,
+		tracks: ['design'],
+		stack: ['WebGL2', 'GLSL', 'TypeScript', 'Vite', 'Cloudflare Workers'],
+		did: [
+			'Each frame is the last frame, zoomed and tilted, then fed back. No source picture: a little noise starts the loop, then the picture keeps itself, the way a camera on its own CRT used to.',
+			'The wheel sets focal length. A drag tilts the camera and pulls red and blue apart. A tap or the arrow keys pan. Double-click, 0, or R levels it and clears the trail.',
+			'Decay, contrast, and a slow hue drift keep it moving. C lays a black-and-white monitor on top; the loop underneath stays in colour.',
+			'No chrome on purpose. It fills the screen so a VJ set can take it as a generative layer.'
+		],
+		note: 'Wheel zooms, drag tilts, a tap pans. C is the black-and-white monitor. I shows focal length and tilt.',
+		href: 'https://feedback.rgb.sk',
+		hrefLabel: 'Open the loop',
+		image: {
+			src: '/portfolio/feedback1.jpg',
+			video: '/portfolio/feedback.webm',
+			alt: 'The loop running: concentric rings of magenta, cyan, and green, each frame feeding on the last.',
+			focus: 'center'
+		},
+		gallery: [
+			{
+				src: '/portfolio/feedback2.jpg',
+				alt: 'A tighter zoom. A tunnel of rings in the middle, and chevrons of colour running out to the edges.'
+			},
+			{
+				src: '/portfolio/feedback3.jpg',
+				alt: 'Tilted, so the square falls short of the corners and the colours spin out as petals.'
+			},
+			{
+				src: '/portfolio/feedback4.jpg',
+				alt: 'A quieter pass: small traces of colour on a flat cyan field, the trail almost gone.'
+			}
+		]
+	},
+	{
 		slug: 'shadowy-quarter',
 		title: 'The Shadowy Quarter',
 		eyebrow: 'Roblox · Lua',
