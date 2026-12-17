@@ -75,6 +75,7 @@ export const projects: Project[] = [
 		note: 'Wheel zooms, drag tilts, a tap pans. C is the black-and-white monitor. I shows focal length and tilt.',
 		href: 'https://feedback.rgb.sk',
 		hrefLabel: 'Open the loop',
+		extraLinks: [{ href: 'https://feedback.rgb.sk/CRT_Video_Feedback.fs', label: 'Download ISF Shader' }],
 		image: {
 			src: '/portfolio/feedback1.jpg',
 			video: '/portfolio/feedback.webm',
