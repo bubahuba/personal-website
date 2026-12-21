@@ -31,9 +31,11 @@
 	}
 </script>
 
-{#snippet clip(shot: Shot, poster: string)}
+{#snippet clip(shot: Shot, poster: string, compact = false)}
 	<video
-		class="w-full rounded-xl border bg-muted"
+		class="w-full rounded-xl border bg-muted {compact
+			? 'max-h-[32rem] object-cover object-center'
+			: ''}"
 		controls
 		muted
 		playsinline
@@ -145,9 +147,9 @@
 		<Separator />
 		<div class="grid gap-6 md:grid-cols-2">
 			{#each project.gallery as shot (shot.video ?? shot.src)}
-				<figure class="flex flex-col gap-2 {shot.video ? 'md:col-span-2' : ''}">
+				<figure class="flex flex-col gap-2">
 					{#if shot.video}
-						{@render clip(shot, mediaUrl(shot.src))}
+						{@render clip(shot, mediaUrl(shot.src), true)}
 					{:else}
 						<button
 							type="button"
