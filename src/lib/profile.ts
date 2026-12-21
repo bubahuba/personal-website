@@ -94,6 +94,11 @@ export const projects: Project[] = [
 			{
 				src: '/portfolio/feedback4.jpg',
 				alt: 'A quieter pass: small traces of colour on a flat cyan field, the trail almost gone.'
+			},
+			{
+				src: '/portfolio/feedback5.jpg',
+				video: '/portfolio/feedback-installation.webm',
+				alt: 'Digital reconstruction of real installation from 2001'
 			}
 		]
 	},
