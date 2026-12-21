@@ -29,27 +29,59 @@
 		const index = shots.findIndex((item) => item.alt === shot.alt);
 		if (index >= 0) photo = index;
 	}
+
+	function toggleClip(video: HTMLVideoElement) {
+		if (video.paused) void video.play();
+		else video.pause();
+	}
 </script>
 
+{#snippet clipSources(shot: Shot)}
+	{#if shot.video}
+		<source src={shot.video} type="video/webm" />
+	{/if}
+	{#if shot.captions}
+		<track kind="captions" srclang="en" label="English" src={shot.captions} />
+	{/if}
+{/snippet}
+
 {#snippet clip(shot: Shot, poster: string, compact = false)}
-	<video
-		class="w-full rounded-xl border bg-muted {compact
-			? 'max-h-[32rem] object-cover object-center'
-			: ''}"
-		controls
-		muted
-		playsinline
-		preload="metadata"
-		{poster}
-		aria-label={shot.alt}
-	>
-		{#if shot.video}
-			<source src={shot.video} type="video/webm" />
-		{/if}
-		{#if shot.captions}
-			<track kind="captions" srclang="en" label="English" src={shot.captions} />
-		{/if}
-	</video>
+	{#if compact}
+		<div class="relative overflow-hidden rounded-xl border bg-muted">
+			<!-- Poster sizes the tile like a gallery still; clip fills the same box. No controls — they add height. -->
+			<img
+				src={poster}
+				alt=""
+				aria-hidden="true"
+				class="block max-h-[32rem] w-full bg-muted object-center {shot.fit === 'contain'
+					? 'object-contain'
+					: 'object-cover'}"
+			/>
+			<video
+				class="absolute inset-0 h-full w-full cursor-pointer object-cover object-center"
+				muted
+				playsinline
+				preload="metadata"
+				{poster}
+				aria-label={shot.alt}
+				onclick={(event) => toggleClip(event.currentTarget)}
+			>
+				{@render clipSources(shot)}
+			</video>
+		</div>
+	{:else}
+		<video
+			class="w-full rounded-xl border bg-muted"
+			controls
+			muted
+			playsinline
+			preload="metadata"
+			{poster}
+			aria-label={shot.alt}
+		>
+			{@render clipSources(shot)}
+		</video>
+	{/if}
 {/snippet}
 
 <svelte:head>
