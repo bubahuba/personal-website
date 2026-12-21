@@ -6,8 +6,10 @@ export type Shot = {
 	focus?: 'top' | 'center';
 	/** How a still sits in the gallery. Portrait screens use `contain` so the frame is not cropped. */
 	fit?: 'contain';
-	/** Silent screen recording. `src` is the poster still. */
+	/** Screen recording or clip. `src` is the poster still. */
 	video?: string;
+	/** Play gallery clip with sound when the visitor taps play (default is muted). */
+	sound?: boolean;
 	/** WebVTT captions for `video`. */
 	captions?: string;
 };
@@ -98,6 +100,7 @@ export const projects: Project[] = [
 			{
 				src: '/portfolio/feedback5.jpg',
 				video: '/portfolio/feedback-installation.webm',
+				sound: true,
 				alt: 'Digital reconstruction of real installation from 2001'
 			}
 		]

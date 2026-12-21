@@ -59,7 +59,7 @@
 			/>
 			<video
 				class="absolute inset-0 h-full w-full cursor-pointer object-cover object-center"
-				muted
+				muted={!shot.sound}
 				playsinline
 				preload="metadata"
 				{poster}
